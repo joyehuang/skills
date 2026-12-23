@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>标题写结论，不写「关于……的研究」</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<!--
+  报告起步模板。用法：复制到 <output-dir>/<name>.html，替换示例文字，删掉用不到的部分。
+  这不是组件清单：一份报告通常只需要段落、列表、一两张表，图和切换视图按需要加。
+  颜色可以换，但请保留：正文直接落在页面上、行宽 46rem、章节靠留白分隔。
+-->
+<style>
+:root{color-scheme:light;--bg:#fafaf7;--soft:#f0efe9;--text:#22221f;--mute:#63615a;--line:#dbd8cf;--acc:#1f6b52;--bad:#a02f2a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#171816;--soft:#272925;--text:#e6e3db;--mute:#a5a197;--line:#3a3c36;--acc:#7cc9aa;--bad:#ee9a91}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#171816;--soft:#272925;--text:#e6e3db;--mute:#a5a197;--line:#3a3c36;--acc:#7cc9aa;--bad:#ee9a91}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-padding-top:68px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 system-ui,-apple-system,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;background:none;cursor:pointer}
+a{color:var(--acc);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:72rem;margin:0 auto;padding:0 24px}
+
+/* 吸顶导航 */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:8px}
+.links{display:flex;flex:1;overflow-x:auto;scrollbar-width:none;padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.links a{display:flex;align-items:center;min-height:48px;padding:0 11px;white-space:nowrap;text-decoration:none;color:var(--mute);font-size:14px}
+.links a:first-child{padding-left:0}.links a:hover{color:var(--text)}
+#theme{flex-shrink:0;min-height:44px;min-width:60px;border:0;font-size:14px;color:var(--mute)}
+
+/* 正文：段落、标题、列表都限制行宽，表格和图可以更宽 */
+h1,h2,h3,p,ul,ol,details{max-width:46rem}
+h1{font-size:clamp(28px,4.2vw,40px);line-height:1.3;margin:48px 0 12px;text-wrap:balance}
+h2{font-size:25px;line-height:1.4;margin:60px 0 12px}
+h3{font-size:18px;margin:32px 0 6px}
+p{margin:0 0 16px}ul,ol{padding-left:1.35em;margin:0 0 18px}li{margin:6px 0}
+.meta{color:var(--mute);font-size:14px}
+.lead{font-size:18px;line-height:1.75}
+code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);padding:.1em .35em;border-radius:4px}
+pre{overflow-x:auto;background:var(--soft);border-radius:8px;padding:14px 16px;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:normal}
+pre code{background:none;padding:0;font:inherit}
+
+/* 时间线：时间 + 一句话，只有横线 */
+.tl{list-style:none;padding:0;max-width:54rem}
+.tl li{display:grid;grid-template-columns:84px 1fr;gap:16px;margin:0;padding:10px 0;border-top:1px solid var(--line)}
+.tl time{color:var(--mute);font-size:14px;line-height:2;font-variant-numeric:tabular-nums}
+.key{color:var(--bad);font-weight:600}
+
+/* 表格：只有横线，没有外框 */
+.table-wrap{overflow-x:auto;margin:18px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65}
+th,td{text-align:left;vertical-align:top;padding:10px 20px 10px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600;white-space:nowrap;border-bottom-color:var(--mute)}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hint{display:none;color:var(--mute);font-size:13px;margin:0}
+
+/* 横条图 + 切换视图 */
+figure{margin:20px 0 28px;max-width:54rem}
+figcaption{color:var(--mute);font-size:14px;margin-top:10px}
+.seg{display:flex;gap:20px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.seg button{min-height:44px;padding:0;border:0;border-bottom:2px solid transparent;color:var(--mute)}
+.seg button[aria-pressed=true]{color:var(--text);border-color:var(--acc);font-weight:600}
+.bar{display:grid;grid-template-columns:7em 1fr 4.5em;gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bar i{display:block;height:14px;width:calc(var(--v)*1%);background:var(--mute);border-radius:2px;transition:width .25s}
+.bar.pick i{background:var(--acc)}.bar b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{min-height:48px;padding:10px 0;cursor:pointer;font-weight:600}
+footer{margin:60px 0 40px;color:var(--mute);font-size:14px}
+@media(max-width:640px){.wrap{padding:0 16px}h1{margin-top:32px}h2{font-size:22px;margin-top:46px}.lead{font-size:17px}.tl li{grid-template-columns:1fr;gap:0}.hint{display:block}.table-wrap table{min-width:560px}.bar{grid-template-columns:5.5em 1fr 4em;gap:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="章节"><div class="wrap">
+  <div class="links"><a href="#answer">结论</a><a href="#why">原因</a><a href="#compare">对比</a><a href="#next">下一步</a><a href="#appendix">附录</a></div>
+  <button id="theme" type="button" aria-label="切换明暗主题">主题</button>
+</div></nav>
+
+<main class="wrap">
+<header id="answer">
+  <h1>标题写结论：问题出在哪，或者该选哪个</h1>
+  <p class="meta">2026-01-01 · 数据范围和来源，一行写完</p>
+  <p class="lead">第一段直接回答读者的问题：结论是什么，凭什么这么说，需要读者做什么决定。只读这一段的人也应该能行动。</p>
+  <p>第二段补充最重要的限制：哪些已经验证，哪些只是推断，哪些没有测。</p>
+</header>
+
+<section id="why">
+  <h2>小标题写这一节的发现，不写「背景分析」</h2>
+  <p>每段讲一件事。先说判断，再说支撑它的事实和数字，最后说它意味着什么。段落之间有因果关系时，就用句子把因果写出来。</p>
+  <ol class="tl">
+    <li><time>10:02:15</time><div>按时间发生的事用时间线，一行一个事件。</div></li>
+    <li><time>10:04:40</time><div><span class="key">关键转折用一处颜色标出。</span>全页这样的标记不超过三处。</div></li>
+    <li><time>10:09:03</time><div>与结论无关的事件不列。</div></li>
+  </ol>
+  <p>并列的要点用列表，每条不超过两句：</p>
+  <ul>
+    <li><strong>先写判断。</strong>再用半句话说明依据。</li>
+    <li><strong>三到五条为宜。</strong>更多说明还没有归类。</li>
+  </ul>
+</section>
+
+<section id="compare">
+  <h2>同一组对象有多个属性时，才用表格</h2>
+  <p class="hint">← 左右滑动查看完整表格 →</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>方案</th><th>适合的情况</th><th>代价</th><th class="n">耗时</th></tr></thead>
+    <tbody>
+      <tr><td>方案甲（推荐）</td><td>单元格写短语，不写段落</td><td>一句话</td><td class="n">12 秒</td></tr>
+      <tr><td>方案乙</td><td>数字右对齐并带单位</td><td>一句话</td><td class="n">31 秒</td></tr>
+    </tbody>
+  </table></div>
+  <p>数字的差距本身就是结论时用图。同一组对象有两种看法时，用切换视图，不要并排放两张图：</p>
+  <figure>
+    <div class="seg" role="group" aria-label="切换指标"><button type="button" aria-pressed="true" data-view="time">耗时</button><button type="button" aria-pressed="false" data-view="cost">费用</button></div>
+    <div data-panel="time">
+      <div class="bar pick"><span>方案甲</span><i style="--v:39"></i><b>12 秒</b></div>
+      <div class="bar"><span>方案乙</span><i style="--v:100"></i><b>31 秒</b></div>
+    </div>
+    <div data-panel="cost" hidden>
+      <div class="bar pick"><span>方案甲</span><i style="--v:100"></i><b>0.8 元</b></div>
+      <div class="bar"><span>方案乙</span><i style="--v:50"></i><b>0.4 元</b></div>
+    </div>
+    <figcaption>图注写读者该看出什么：甲快一倍多，但贵一倍。横条从零开始。</figcaption>
+  </figure>
+</section>
+
+<section id="next">
+  <h2>下一步写成可以执行的动作</h2>
+  <ol>
+    <li>谁，做什么，做到什么程度算完成。</li>
+    <li>需要读者拍板的事单独写清选项和建议。</li>
+  </ol>
+</section>
+
+<section id="appendix">
+  <h2>附录</h2>
+  <details><summary>证据和命令输出</summary>
+    <p>源码位置、原始日志、逐条核对过程放在这里。</p>
+    <pre><code>原始输出</code></pre>
+  </details>
+  <details><summary>没有验证的部分</summary><p>写清没有测什么，以及原因。</p></details>
+</section>
+<footer>来源与生成方式，一行。</footer>
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  document.getElementById('theme').onclick=function(){
+    var dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+    root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}
+  };
+  document.querySelectorAll('.seg').forEach(function(seg){
+    seg.onclick=function(e){
+      var b=e.target.closest('button');if(!b)return;
+      seg.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      seg.parentElement.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=p.dataset.panel!==b.dataset.view});
+    };
+  });
+})();
+</script>
+</body>
+</html>
