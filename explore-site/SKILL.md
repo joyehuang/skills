@@ -23,12 +23,12 @@ English. If unclear, ask once or just match the question's language.
 You're given `$ARGUMENTS`. The first token is the site URL (or a hint).
 
 1. **Normalize**: strip trailing slash, ensure `https://` prefix.
-2. **Try common manifest names in order** (some sites name it after the owner,
-   some use a generic name):
-   - `<site>/.well-known/joye-manifest.json`
+2. **Try common manifest names in order** (generic names first; some sites also
+   name the manifest after the owner, e.g. `joye-manifest.json`):
    - `<site>/.well-known/agent-manifest.json`
    - `<site>/.well-known/site-manifest.json`
    - `<site>/.well-known/manifest.json`
+   - `<site>/.well-known/<owner>-manifest.json` (e.g. `joye-manifest.json` on `joyehuang.me`)
 3. **First 200 OK with `application/json` wins.** Stop trying other names.
 4. **If the user passed a full URL ending in `.json`** under `/.well-known/`,
    use it directly — don't probe.

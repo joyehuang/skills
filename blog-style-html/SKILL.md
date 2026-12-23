@@ -2,9 +2,9 @@
 name: blog-style-html
 description: >-
   Use when making any single-file HTML article, explainer (讲解 html), report,
-  study notes or readable document page: Joye's blog style (joyehuang.me) with
-  one calm column, a single blue-teal accent, Satoshi + Noto Sans SC, and inline
-  SVG diagrams that animate in on scroll. Not for slides.
+  study notes or readable document page in a calm single-column blog style:
+  a single blue-teal accent, Satoshi + Noto Sans SC, light/dark toggle, and
+  inline SVG diagrams that animate in on scroll. Not for slides.
 ---
 
 > **Sources & credit.** Look: tokens from joyehuang.me (Astro "Pure" theme), 2026-10-11.
@@ -50,7 +50,8 @@ skill directory:
    element of the hero, above the kicker, MUST be the `.source` pill linking the
    original (author + platform). Never bury the original link in the body.
    Figures marked `.wide` may break out 4rem each side on ≥1000px.
-2. **No fake navigation.** Header = "Joye" (link to joyehuang.me) + theme toggle. Nothing else.
+2. **No fake navigation.** Header = site name link (customize the placeholder
+   name and URL in `head.html`) + theme toggle. Nothing else.
 3. **Light and dark.** Default follows the system; the toggle sets
    `html[data-theme]` and saves `localStorage.theme`; a head script applies it
    before paint. Never hard-code colours in SVG — use the `.s-*` / `.t-*` classes
@@ -96,12 +97,3 @@ Playwright at 390 and 1280, light and dark. **Scroll the whole page first**
 and header are centred (left margin = right margin), no horizontal scroll,
 figure labels don't overlap at 390, toggle works and persists on reload,
 reduced-motion shows no `.armed` figures. Be critical; iterate.
-
-## Add Joye's own context
-When the page explains someone else's post, article or talk, end with a section
-that connects it to Joye's real situation (his team Joye & Co., the co-context
-repo harness, his projects, talks and blog themes). Use only facts from memory,
-the repo or his public pages; never invent. Close with one open question for him.
-
-## 「转化成 notes」按钮
-每个发布的页面右上角（日/月切换旁）都有一个「转化成 notes」胶囊按钮（`.notes-btn`，强调色），运行时用 `location.href` 链到 `https://example.com/?url=<本页地址>`。Worker `notes-convert` 确认后触发 routine「HTML 页面转 notes」，派 cloud agent 把页面写成 joyehuang.me/notes 的新笔记并开 PR。模板（template.html / head.html / style.css / script.js）已自带，不要删。

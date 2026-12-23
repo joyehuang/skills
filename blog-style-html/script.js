@@ -1,4 +1,3 @@
-(function(){var n=document.getElementById('notes-btn');if(n)n.href='https://example.com/?url='+encodeURIComponent(location.href.split(/[?#]/)[0]);})();
 (function(){var r=document.documentElement,k='theme',t=null;try{t=localStorage.getItem(k)}catch(e){}
 if(t==='light'||t==='dark')r.dataset.theme=t;
 var b=document.getElementById('theme-btn');if(b)b.onclick=function(){var d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
