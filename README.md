@@ -36,7 +36,8 @@ Root layout is flat and unchanged from before the merge, so existing `npx skills
 ## Install (portable skills)
 
 ```bash
-# a single skill
+# a single skill (by name or path)
+npx skills add joyehuang/skills --skill joye-lab
 npx skills add joyehuang/skills/<skill-name>
 
 # everything at the root
@@ -83,6 +84,7 @@ Claude Code uses a different path (`~/.claude/skills/` globally, `.claude/skills
 | [`quiz`](./quiz) | Self-test on what you've learned from `/learn` or `/deep-dive`. |
 | [`compare`](./compare) | Compare technical solutions in the context of the current project, with concrete code references. |
 | [`explore-site`](./explore-site) | Explore any site that ships an agent manifest at `/.well-known/`. |
+| [`joye-lab`](./joye-lab) | Explore, search, and cite AI-coded films, browser games, interactive UI/Agent specimens, and model benchmarks on [Joye Lab](https://joyehuang.dev) via `/llms.txt`, `/llms-full.txt`, and `/catalog.json`. |
 
 ### Summarize & produce
 
