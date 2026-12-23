@@ -235,7 +235,7 @@ You:  [fetches /.well-known/agent-manifest.json]
 - **Fetch lazily.** Tree first, content only on demand.
 - **Cite paths**, not just summaries — let the user verify.
 - **Match the user's depth.** They asked one sentence → give one paragraph.
-  They asked for a deep dive → walk the post like `/deep-dive` would.
+  They asked for a deep dive → walk the post section by section.
 - **No crawling.** If a site doesn't have a manifest, don't fall back to
   scraping pages without explicit permission.
 - **Respect Cache-Control.** Don't hammer the endpoint.
